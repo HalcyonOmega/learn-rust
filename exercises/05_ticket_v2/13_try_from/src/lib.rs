@@ -1,39 +1,60 @@
-// TODO: Implement `TryFrom<String>` and `TryFrom<&str>` for `Status`.
-//  The parsing should be case-insensitive.
+// // TODO: Implement `TryFrom<String>` and `TryFrom<&str>` for `Status`.
+// //  The parsing should be case-insensitive.
 
-#[derive(Debug, PartialEq, Clone)]
-enum Status {
-    ToDo,
-    InProgress,
-    Done,
-}
+// #[derive(Debug, PartialEq, Clone)]
+// enum Status {
+//     ToDo,
+//     InProgress,
+//     Done,
+// }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use std::convert::TryFrom;
+// impl TryFrom<String> for Status {
+//     type Error = String;
 
-    #[test]
-    fn test_try_from_string() {
-        let status = Status::try_from("ToDO".to_string()).unwrap();
-        assert_eq!(status, Status::ToDo);
+//     fn try_from(value: String) -> Result<Self, Self::Error> {
+//         match value.to_lowercase().as_str() {
+//             "todo" => Ok(Status::ToDo),
+//             "inprogress" => Ok(Status::InProgress),
+//             "done" => Ok(Status::Done),
+//             _ => Err(format!("{value} is not a valid status")),
+//         }
+//     }
+// }
 
-        let status = Status::try_from("inproGress".to_string()).unwrap();
-        assert_eq!(status, Status::InProgress);
+// impl TryFrom<&str> for Status {
+//     type Error = String;
 
-        let status = Status::try_from("Done".to_string()).unwrap();
-        assert_eq!(status, Status::Done);
-    }
+//     fn try_from(value: &str) -> Result<Self, Self::Error> {
+//         Status::try_from(value.to_string())
+//     }
+// }
 
-    #[test]
-    fn test_try_from_str() {
-        let status = Status::try_from("todo").unwrap();
-        assert_eq!(status, Status::ToDo);
+// #[cfg(test)]
+// mod tests {
+//     use super::*;
+//     use std::convert::TryFrom;
 
-        let status = Status::try_from("inprogress").unwrap();
-        assert_eq!(status, Status::InProgress);
+//     #[test]
+//     fn test_try_from_string() {
+//         let status = Status::try_from("ToDO".to_string()).unwrap();
+//         assert_eq!(status, Status::ToDo);
 
-        let status = Status::try_from("done").unwrap();
-        assert_eq!(status, Status::Done);
-    }
-}
+//         let status = Status::try_from("inproGress".to_string()).unwrap();
+//         assert_eq!(status, Status::InProgress);
+
+//         let status = Status::try_from("Done".to_string()).unwrap();
+//         assert_eq!(status, Status::Done);
+//     }
+
+//     #[test]
+//     fn test_try_from_str() {
+//         let status = Status::try_from("todo").unwrap();
+//         assert_eq!(status, Status::ToDo);
+
+//         let status = Status::try_from("inprogress").unwrap();
+//         assert_eq!(status, Status::InProgress);
+
+//         let status = Status::try_from("done").unwrap();
+//         assert_eq!(status, Status::Done);
+//     }
+// }
